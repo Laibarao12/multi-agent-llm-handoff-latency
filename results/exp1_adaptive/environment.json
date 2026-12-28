@@ -1,0 +1,9 @@
+{
+  "git_commit": "5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.52.4",
+  "sklearn": "1.6.1",
+  "huggingface_hub": "0.36.2",
+  "gpu": "Tesla T4"
+}

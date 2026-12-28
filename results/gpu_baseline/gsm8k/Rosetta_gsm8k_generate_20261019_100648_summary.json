@@ -1,0 +1,20 @@
+{
+  "model": "Rosetta",
+  "dataset": "gsm8k",
+  "answer_method": "generate",
+  "overall_accuracy": 0.04245640636846096,
+  "subjects": {
+    "SPLIT_0_OF_1": 0.04245640636846096
+  },
+  "length_statistics": {
+    "subjects": {
+      "SPLIT_0_OF_1": {
+        "avg_input_length": 149.30780894617135,
+        "avg_gen_length": 63.986353297952995,
+        "avg_length_ratio": 0.4372732005316175,
+        "accuracy": 0.04245640636846096,
+        "total_samples": 1319
+      }
+    }
+  }
+}

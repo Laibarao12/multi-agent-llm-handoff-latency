@@ -1,0 +1,17 @@
+{
+  "latency_savings_single_minus_kvasd_ms_mean": -120.90247186666403,
+  "latency_savings_95pct_bootstrap_ci": [
+    -191.55649447791876,
+    -56.128710366664244
+  ],
+  "accuracy_difference_kvasd_minus_c2c_pp": 1.6666666666666667,
+  "accuracy_difference_95pct_bootstrap_ci_pp": [
+    0.0,
+    4.166666666666666
+  ],
+  "kvasd_disagreements_with_c2c": 2,
+  "kvasd_more_accurate_cases": 2,
+  "kvasd_less_accurate_cases": 0,
+  "test_n": 120,
+  "repetitions": 3000
+}

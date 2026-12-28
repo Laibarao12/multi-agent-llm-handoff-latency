@@ -1,0 +1,55 @@
+{
+  "experiment": "KV-conditioned answer-slot decoding, frozen validation-selected confidence fallback",
+  "baseline_models": {
+    "receiver": "Qwen/Qwen3-0.6B",
+    "source": "Qwen/Qwen2.5-0.5B-Instruct",
+    "fuser": "/kaggle/working/C2C_Fuser_weights/qwen3_0.6b+qwen2.5_0.5b_Fuser/final"
+  },
+  "dataset": "MMLU-Redux",
+  "pinned_git_commit": "5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf",
+  "generation_max_new_tokens": 64,
+  "do_sample": false,
+  "timing": "full online inference: prompt formatting, source+receiver prefill, full KV fusion, receiver prefix scoring, conditional cache-preserving decode, extraction",
+  "model_download_loading_excluded": true,
+  "new_gpu_samples_exclude_prior_experiments": 180,
+  "prefixes_tested_on_validation": {
+    "common": "The correct answer is ",
+    "short": "Answer: ",
+    "alternative": "The answer is "
+  },
+  "confidence_threshold_grid": [
+    0.0,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    1.01
+  ],
+  "frozen_policy": {
+    "prefix": "alternative",
+    "threshold": 0.5,
+    "reason": "Fastest estimated policy with validation accuracy >= original C2C",
+    "selection_uses_only_validation": true,
+    "validation_native_accuracy_pct": 60.0,
+    "validation_single_mean_ms": 563.1332206499962,
+    "validation_chosen_estimated_latency_ms": 560.8541702999886,
+    "warning": "Do not interpret estimated validation latency as an actual policy timing; final test times the full selected policy."
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.52.4",
+    "gpu": "Tesla T4",
+    "python": "3.13.16"
+  },
+  "limitations": [
+    "No guarantee of accuracy preservation",
+    "MMLU-Redux already inspected historically",
+    "Pilot underpowered for equivalence claims",
+    "Single-answer readout addresses multiple-choice tasks, not arbitrary open-ended generation",
+    "Fuser still performs complete fusion; no streaming or partial early generation",
+    "Historical T2T full-dataset results are context only, not an on-this-sample live baseline"
+  ]
+}

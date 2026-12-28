@@ -1,0 +1,181 @@
+{
+  "stage": "Experiment 2B validation-selected position-priority sparse C2C fusion",
+  "description": "Full receiver cache assembled before decode; sparse positions projected; two original models and frozen pretrained fuser",
+  "models": {
+    "receiver": "Qwen/Qwen3-0.6B",
+    "source": "Qwen/Qwen2.5-0.5B-Instruct",
+    "pretrained_pair": "qwen3_0.6b+qwen2.5_0.5b_Fuser"
+  },
+  "method_policies": {
+    "native_full": null,
+    "clean_full": [
+      "full"
+    ],
+    "sparse_tail64": [
+      "tail",
+      64
+    ],
+    "sparse_head16_tail64": [
+      "head_tail",
+      16,
+      64
+    ],
+    "sparse_head32_tail96": [
+      "head_tail",
+      32,
+      96
+    ]
+  },
+  "selection": {
+    "chosen_method": "clean_full",
+    "reason": "No sparse candidate met both validation constraints; safe fallback",
+    "selection_rule": "validation accuracy >= clean accuracy AND mean E2E < clean mean E2E",
+    "n_validation": 40,
+    "candidate_methods": [
+      "sparse_tail64",
+      "sparse_head16_tail64",
+      "sparse_head32_tail96"
+    ],
+    "validation_results": [
+      {
+        "method": "native_full",
+        "n": 40,
+        "correct": 23,
+        "accuracy_pct": 57.49999999999999,
+        "mean_ttft_ms": 317.6139026641846,
+        "p95_ttft_ms": 442.1660766601562,
+        "mean_e2e_wall_ms": 835.5076729500013,
+        "p50_e2e_wall_ms": 719.9061440000207,
+        "p95_e2e_wall_ms": 1316.2438284499717,
+        "mean_fusion_fraction_pct": NaN,
+        "mean_gpu_gib": 3.0870601892471314
+      },
+      {
+        "method": "clean_full",
+        "n": 40,
+        "correct": 23,
+        "accuracy_pct": 57.49999999999999,
+        "mean_ttft_ms": 312.7615913391113,
+        "p95_ttft_ms": 438.88573760986327,
+        "mean_e2e_wall_ms": 834.8979922749975,
+        "p50_e2e_wall_ms": 724.197485000019,
+        "p95_e2e_wall_ms": 1330.6912023499924,
+        "mean_fusion_fraction_pct": 100.0,
+        "mean_gpu_gib": 3.0870597124099732
+      },
+      {
+        "method": "sparse_tail64",
+        "n": 40,
+        "correct": 21,
+        "accuracy_pct": 52.5,
+        "mean_ttft_ms": 287.2928352355957,
+        "p95_ttft_ms": 389.6233032226562,
+        "mean_e2e_wall_ms": 763.6711770249988,
+        "p50_e2e_wall_ms": 685.4004180000004,
+        "p95_e2e_wall_ms": 1334.8851434500175,
+        "mean_fusion_fraction_pct": 42.095146271096255,
+        "mean_gpu_gib": 3.087059795856476
+      },
+      {
+        "method": "sparse_head16_tail64",
+        "n": 40,
+        "correct": 21,
+        "accuracy_pct": 52.5,
+        "mean_ttft_ms": 292.4134243011475,
+        "p95_ttft_ms": 398.776953125,
+        "mean_e2e_wall_ms": 927.6026440750016,
+        "p50_e2e_wall_ms": 708.4803845000067,
+        "p95_e2e_wall_ms": 3031.873524350007,
+        "mean_fusion_fraction_pct": 52.61893283887032,
+        "mean_gpu_gib": 3.087060260772705
+      },
+      {
+        "method": "sparse_head32_tail96",
+        "n": 40,
+        "correct": 22,
+        "accuracy_pct": 55.00000000000001,
+        "mean_ttft_ms": 305.6783157348633,
+        "p95_ttft_ms": 400.3744796752929,
+        "mean_e2e_wall_ms": 872.5425641749978,
+        "p50_e2e_wall_ms": 721.368444999996,
+        "p95_e2e_wall_ms": 1695.725216549967,
+        "mean_fusion_fraction_pct": 81.72199109501057,
+        "mean_gpu_gib": 3.0870606660842896
+      }
+    ]
+  },
+  "final_test_methods": [
+    "native_full",
+    "clean_full"
+  ],
+  "n_validation": 40,
+  "n_final_test": 60,
+  "test_excludes": {
+    "exp1_live_sample": 40,
+    "exp2a_live_sample": 40
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "limits": [
+    "not overlapping receiver execution and KV reconstruction",
+    "unselected positions use original receiver KV; fidelity is not guaranteed",
+    "same GPU; no network communication measurement",
+    "small pilot does not prove generalized speedup or accuracy preservation",
+    "original projector unchanged and frozen",
+    "all prior pilots used MMLU-Redux; cross-dataset verification still needed"
+  ],
+  "environment": {
+    "experiment": "Progressive projected KV reconstruction pilot",
+    "git_commit": "5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.52.4",
+    "sklearn": "1.6.1",
+    "huggingface_hub": "0.36.2",
+    "gpu": "Tesla T4"
+  },
+  "final_summary": [
+    {
+      "method": "native_full",
+      "n": 60,
+      "correct": 22,
+      "accuracy_pct": 36.666666666666664,
+      "mean_ttft_ms": 344.211829884847,
+      "p95_ttft_ms": 493.96861877441376,
+      "mean_e2e_wall_ms": 825.5293849500001,
+      "p50_e2e_wall_ms": 669.015456000011,
+      "p95_e2e_wall_ms": 1462.4171303999954,
+      "mean_fusion_fraction_pct": NaN,
+      "mean_gpu_gib": 3.0925159295399984
+    },
+    {
+      "method": "clean_full",
+      "n": 60,
+      "correct": 22,
+      "accuracy_pct": 36.666666666666664,
+      "mean_ttft_ms": 338.67981923421223,
+      "p95_ttft_ms": 489.8072433471677,
+      "mean_e2e_wall_ms": 822.2816904333296,
+      "p50_e2e_wall_ms": 664.7822180000276,
+      "p95_e2e_wall_ms": 1480.5270870500349,
+      "mean_fusion_fraction_pct": 100.0,
+      "mean_gpu_gib": 3.0925159295399984
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "method": "clean_full",
+      "mean_e2e_saved_vs_native_ms": 3.247694516670663,
+      "mean_e2e_saved_vs_native_ci95_lo_ms": -1.4262404862463995,
+      "mean_e2e_saved_vs_native_ci95_hi_ms": 7.52058414249622,
+      "accuracy_change_vs_native_pp": 0.0,
+      "accuracy_change_ci95_lo_pp": 0.0,
+      "accuracy_change_ci95_hi_pp": 0.0,
+      "exact_generated_match_pct": 100.0,
+      "answer_match_pct": 100.0,
+      "faster_question_fraction_pct": 70.0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "dataset": "gsm8k",
+  "answer_method": "generate",
+  "overall_accuracy": 0.025018953752843062,
+  "subjects": {
+    "SPLIT_0_OF_1": 0.025018953752843062
+  },
+  "length_statistics": {
+    "subjects": {
+      "SPLIT_0_OF_1": {
+        "avg_input_length": 149.30780894617135,
+        "avg_gen_length": 63.87793783169067,
+        "avg_length_ratio": 0.43649653523550613,
+        "accuracy": 0.025018953752843062,
+        "total_samples": 1319
+      }
+    }
+  }
+}

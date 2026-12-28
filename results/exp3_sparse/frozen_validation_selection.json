@@ -1,0 +1,78 @@
+{
+  "chosen_method": "clean_full",
+  "reason": "No sparse candidate met both validation constraints; safe fallback",
+  "selection_rule": "validation accuracy >= clean accuracy AND mean E2E < clean mean E2E",
+  "n_validation": 40,
+  "candidate_methods": [
+    "sparse_tail64",
+    "sparse_head16_tail64",
+    "sparse_head32_tail96"
+  ],
+  "validation_results": [
+    {
+      "method": "native_full",
+      "n": 40,
+      "correct": 23,
+      "accuracy_pct": 57.49999999999999,
+      "mean_ttft_ms": 317.6139026641846,
+      "p95_ttft_ms": 442.1660766601562,
+      "mean_e2e_wall_ms": 835.5076729500013,
+      "p50_e2e_wall_ms": 719.9061440000207,
+      "p95_e2e_wall_ms": 1316.2438284499717,
+      "mean_fusion_fraction_pct": NaN,
+      "mean_gpu_gib": 3.0870601892471314
+    },
+    {
+      "method": "clean_full",
+      "n": 40,
+      "correct": 23,
+      "accuracy_pct": 57.49999999999999,
+      "mean_ttft_ms": 312.7615913391113,
+      "p95_ttft_ms": 438.88573760986327,
+      "mean_e2e_wall_ms": 834.8979922749975,
+      "p50_e2e_wall_ms": 724.197485000019,
+      "p95_e2e_wall_ms": 1330.6912023499924,
+      "mean_fusion_fraction_pct": 100.0,
+      "mean_gpu_gib": 3.0870597124099732
+    },
+    {
+      "method": "sparse_tail64",
+      "n": 40,
+      "correct": 21,
+      "accuracy_pct": 52.5,
+      "mean_ttft_ms": 287.2928352355957,
+      "p95_ttft_ms": 389.6233032226562,
+      "mean_e2e_wall_ms": 763.6711770249988,
+      "p50_e2e_wall_ms": 685.4004180000004,
+      "p95_e2e_wall_ms": 1334.8851434500175,
+      "mean_fusion_fraction_pct": 42.095146271096255,
+      "mean_gpu_gib": 3.087059795856476
+    },
+    {
+      "method": "sparse_head16_tail64",
+      "n": 40,
+      "correct": 21,
+      "accuracy_pct": 52.5,
+      "mean_ttft_ms": 292.4134243011475,
+      "p95_ttft_ms": 398.776953125,
+      "mean_e2e_wall_ms": 927.6026440750016,
+      "p50_e2e_wall_ms": 708.4803845000067,
+      "p95_e2e_wall_ms": 3031.873524350007,
+      "mean_fusion_fraction_pct": 52.61893283887032,
+      "mean_gpu_gib": 3.087060260772705
+    },
+    {
+      "method": "sparse_head32_tail96",
+      "n": 40,
+      "correct": 22,
+      "accuracy_pct": 55.00000000000001,
+      "mean_ttft_ms": 305.6783157348633,
+      "p95_ttft_ms": 400.3744796752929,
+      "mean_e2e_wall_ms": 872.5425641749978,
+      "p50_e2e_wall_ms": 721.368444999996,
+      "p95_e2e_wall_ms": 1695.725216549967,
+      "mean_fusion_fraction_pct": 81.72199109501057,
+      "mean_gpu_gib": 3.0870606660842896
+    }
+  ]
+}

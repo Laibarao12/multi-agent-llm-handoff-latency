@@ -1,0 +1,4 @@
+method,exact_generated_token_match_pct,answer_match_pct,mismatched_token_sequences,accuracy_change_vs_native_pp,mean_gpu_ttft_difference_vs_native_ms,mean_e2e_difference_vs_native_ms,mean_e2e_difference_vs_clean_full_ms
+clean_full,100.0,100.0,0,0.0,-17.725901794433593,-12.378539825004964,0.0
+progressive_16,97.5,97.5,1,-2.4999999999999964,388.5631988525391,392.5451419750033,404.92368180000824
+progressive_64,100.0,100.0,0,0.0,54.37235870361328,57.736923875003754,70.11546370000872

@@ -1,0 +1,10 @@
+projector,method,selected,total,status
+0,sparse_tail64,64,149,PASS
+0,sparse_head16_tail64,80,149,PASS
+0,sparse_head32_tail96,128,149,PASS
+14,sparse_tail64,64,149,PASS
+14,sparse_head16_tail64,80,149,PASS
+14,sparse_head32_tail96,128,149,PASS
+27,sparse_tail64,64,149,PASS
+27,sparse_head16_tail64,80,149,PASS
+27,sparse_head32_tail96,128,149,PASS

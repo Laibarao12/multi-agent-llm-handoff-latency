@@ -1,0 +1,74 @@
+{
+  "experiment": "Live adaptive C2C routing pilot",
+  "dataset": "MMLU-Redux prior-results based sample",
+  "reference_rows": 5632,
+  "test_pool": 1127,
+  "live_questions": 40,
+  "models": {
+    "base": "Qwen/Qwen3-0.6B",
+    "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+    "fuser": "/kaggle/working/C2C_Fuser_weights/qwen3_0.6b+qwen2.5_0.5b_Fuser/final"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "routing_features": "TF-IDF bigrams + subject one-hot + question/option lengths",
+  "router_selection_rule": "validation: minimize latency subject to accuracy >= C2C",
+  "threshold": -0.010234058771741897,
+  "hardware": {
+    "git_commit": "5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.52.4",
+    "sklearn": "1.6.1",
+    "huggingface_hub": "0.36.2",
+    "gpu": "Tesla T4"
+  },
+  "source": "embedded user-provided GPU Single and C2C ZIP results",
+  "accuracy_note": "pilot from originally inspected MMLU-Redux held-out; not a clean independent final benchmark",
+  "latency_note": "GPU generation event excludes prompt/controller; e2e wall includes controller/prep/generate/decode; excludes model initialization and downloads",
+  "mismatches": 0,
+  "routes": {
+    "c2c": 29,
+    "single": 11
+  },
+  "summary": [
+    {
+      "method": "single",
+      "questions": 40,
+      "correct": 13,
+      "accuracy_pct": 32.5,
+      "mean_gpu_generate_ms": 531.8987182617187,
+      "median_gpu_generate_ms": 501.66017150878906,
+      "p95_gpu_generate_ms": 883.1007904052733,
+      "mean_wall_e2e_ms": 533.7689110750091,
+      "mean_controller_ms": 0.0,
+      "mean_generated_tokens": 10.6
+    },
+    {
+      "method": "c2c",
+      "questions": 40,
+      "correct": 20,
+      "accuracy_pct": 50.0,
+      "mean_gpu_generate_ms": 761.4895042419433,
+      "median_gpu_generate_ms": 638.1092834472656,
+      "p95_gpu_generate_ms": 1101.1323669433586,
+      "mean_wall_e2e_ms": 763.7451955500126,
+      "mean_controller_ms": 0.0,
+      "mean_generated_tokens": 10.7
+    },
+    {
+      "method": "adaptive",
+      "questions": 40,
+      "correct": 20,
+      "accuracy_pct": 50.0,
+      "mean_gpu_generate_ms": 712.404012298584,
+      "median_gpu_generate_ms": 610.1242065429688,
+      "p95_gpu_generate_ms": 1047.4790832519525,
+      "mean_wall_e2e_ms": 721.0364998250213,
+      "mean_controller_ms": 6.296821224998439,
+      "mean_generated_tokens": 11.075
+    }
+  ]
+}

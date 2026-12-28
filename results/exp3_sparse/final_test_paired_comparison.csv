@@ -1,0 +1,2 @@
+method,mean_e2e_saved_vs_native_ms,mean_e2e_saved_vs_native_ci95_lo_ms,mean_e2e_saved_vs_native_ci95_hi_ms,accuracy_change_vs_native_pp,accuracy_change_ci95_lo_pp,accuracy_change_ci95_hi_pp,exact_generated_match_pct,answer_match_pct,faster_question_fraction_pct
+clean_full,3.247694516670663,-1.4262404862463995,7.52058414249622,0.0,0.0,0.0,100.0,100.0,70.0

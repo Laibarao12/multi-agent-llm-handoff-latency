@@ -1,0 +1,149 @@
+{
+  "experiment_stage": "Experiment 2 phase A: correctness and cost of progressive projected-KV reconstruction",
+  "not_claimed": [
+    "network streaming",
+    "QKVShare quantized CacheCard reconstruction",
+    "early generation using incomplete attention caches",
+    "GPU/transfer overlap",
+    "latency advantage",
+    "independent final validation"
+  ],
+  "models": {
+    "receiver": "Qwen/Qwen3-0.6B",
+    "sender": "Qwen/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "/kaggle/working/C2C_Fuser_weights/qwen3_0.6b+qwen2.5_0.5b_Fuser/final"
+  },
+  "dataset": "MMLU-Redux",
+  "sample_size": 40,
+  "sample_seed": 2027,
+  "excluded_experiment1_live_examples": 40,
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "methods": [
+    "native_full",
+    "clean_full",
+    "progressive_16",
+    "progressive_64"
+  ],
+  "timing": {
+    "gpu_ttft_ms": "CUDA from generate start to first generated token, via streamer",
+    "gpu_generate_ms": "CUDA full generate",
+    "e2e_wall_ms": "prompt preparation + generate + decode/parse (no downloads)"
+  },
+  "hardware": {
+    "experiment": "Progressive projected KV reconstruction pilot",
+    "git_commit": "5eac72b90faf7b3dc2638e874fe7cba1e74c8bcf",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.52.4",
+    "sklearn": "1.6.1",
+    "huggingface_hub": "0.36.2",
+    "gpu": "Tesla T4"
+  },
+  "inference_math": "Original published fuser equations, diagnostic capture excluded in clean_full and progressive modes",
+  "note": "GPU calculations require actual Kaggle run; no speedup assumed or pre-claimed.",
+  "summary": [
+    {
+      "method": "native_full",
+      "n": 40,
+      "correct": 17,
+      "accuracy_pct": 42.5,
+      "mean_ttft_ms": 321.0983169555664,
+      "p50_ttft_ms": 319.0917663574219,
+      "p95_ttft_ms": 478.5610321044919,
+      "mean_generate_ms": 778.6706817626953,
+      "p95_generate_ms": 1285.6358337402337,
+      "mean_e2e_wall_ms": 780.5978660500045,
+      "p95_e2e_wall_ms": 1287.3438837999054,
+      "mean_first_chunk_ready_ms": NaN,
+      "mean_prompt_tokens": 153.35,
+      "mean_processed_chunks": 0.0,
+      "mean_peak_gpu_gib": 3.0781718611717226
+    },
+    {
+      "method": "clean_full",
+      "n": 40,
+      "correct": 17,
+      "accuracy_pct": 42.5,
+      "mean_ttft_ms": 303.37241516113284,
+      "p50_ttft_ms": 311.94532775878906,
+      "p95_ttft_ms": 396.702030944824,
+      "mean_generate_ms": 766.3598892211915,
+      "p95_generate_ms": 1284.504693603515,
+      "mean_e2e_wall_ms": 768.2193262249996,
+      "p95_e2e_wall_ms": 1287.0567504500507,
+      "mean_first_chunk_ready_ms": 175.39325275421143,
+      "mean_prompt_tokens": 153.35,
+      "mean_processed_chunks": 28.0,
+      "mean_peak_gpu_gib": 3.0781718611717226
+    },
+    {
+      "method": "progressive_16",
+      "n": 40,
+      "correct": 16,
+      "accuracy_pct": 40.0,
+      "mean_ttft_ms": 709.6615158081055,
+      "p50_ttft_ms": 688.122802734375,
+      "p95_ttft_ms": 946.4550231933582,
+      "mean_generate_ms": 1171.2437072753905,
+      "p95_generate_ms": 2017.9036315917967,
+      "mean_e2e_wall_ms": 1173.143008025008,
+      "p95_e2e_wall_ms": 2020.8112736499513,
+      "mean_first_chunk_ready_ms": 174.9808385848999,
+      "mean_prompt_tokens": 153.35,
+      "mean_processed_chunks": 282.1,
+      "mean_peak_gpu_gib": 3.0781718611717226
+    },
+    {
+      "method": "progressive_64",
+      "n": 40,
+      "correct": 17,
+      "accuracy_pct": 42.5,
+      "mean_ttft_ms": 375.4706756591797,
+      "p50_ttft_ms": 387.6013488769531,
+      "p95_ttft_ms": 514.8516418457028,
+      "mean_generate_ms": 836.4632171630859,
+      "p95_generate_ms": 1357.5191528320306,
+      "mean_e2e_wall_ms": 838.3347899250082,
+      "p95_e2e_wall_ms": 1359.157914499928,
+      "mean_first_chunk_ready_ms": 174.35633354187013,
+      "mean_prompt_tokens": 153.35,
+      "mean_processed_chunks": 79.1,
+      "mean_peak_gpu_gib": 3.0781718611717226
+    }
+  ],
+  "equivalence": [
+    {
+      "method": "clean_full",
+      "exact_generated_token_match_pct": 100.0,
+      "answer_match_pct": 100.0,
+      "mismatched_token_sequences": 0,
+      "accuracy_change_vs_native_pp": 0.0,
+      "mean_gpu_ttft_difference_vs_native_ms": -17.725901794433593,
+      "mean_e2e_difference_vs_native_ms": -12.378539825004964,
+      "mean_e2e_difference_vs_clean_full_ms": 0.0
+    },
+    {
+      "method": "progressive_16",
+      "exact_generated_token_match_pct": 97.5,
+      "answer_match_pct": 97.5,
+      "mismatched_token_sequences": 1,
+      "accuracy_change_vs_native_pp": -2.4999999999999964,
+      "mean_gpu_ttft_difference_vs_native_ms": 388.5631988525391,
+      "mean_e2e_difference_vs_native_ms": 392.5451419750033,
+      "mean_e2e_difference_vs_clean_full_ms": 404.92368180000824
+    },
+    {
+      "method": "progressive_64",
+      "exact_generated_token_match_pct": 100.0,
+      "answer_match_pct": 100.0,
+      "mismatched_token_sequences": 0,
+      "accuracy_change_vs_native_pp": 0.0,
+      "mean_gpu_ttft_difference_vs_native_ms": 54.37235870361328,
+      "mean_e2e_difference_vs_native_ms": 57.736923875003754,
+      "mean_e2e_difference_vs_clean_full_ms": 70.11546370000872
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prefix": "alternative",
+  "threshold": 0.5,
+  "reason": "Fastest estimated policy with validation accuracy >= original C2C",
+  "selection_uses_only_validation": true,
+  "validation_native_accuracy_pct": 60.0,
+  "validation_single_mean_ms": 563.1332206499962,
+  "validation_chosen_estimated_latency_ms": 560.8541702999886,
+  "warning": "Do not interpret estimated validation latency as an actual policy timing; final test times the full selected policy."
+}

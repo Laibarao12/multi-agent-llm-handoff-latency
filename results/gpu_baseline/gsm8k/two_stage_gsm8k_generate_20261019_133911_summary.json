@@ -1,0 +1,20 @@
+{
+  "model": "two_stage",
+  "dataset": "gsm8k",
+  "answer_method": "generate",
+  "overall_accuracy": 0.026535253980288095,
+  "subjects": {
+    "SPLIT_0_OF_1": 0.026535253980288095
+  },
+  "length_statistics": {
+    "subjects": {
+      "SPLIT_0_OF_1": {
+        "avg_input_length": 137.30780894617135,
+        "avg_gen_length": 127.94086429112964,
+        "avg_length_ratio": 0.9541646939046121,
+        "accuracy": 0.026535253980288095,
+        "total_samples": 1319
+      }
+    }
+  }
+}
