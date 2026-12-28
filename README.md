@@ -24,7 +24,7 @@ The notebooks clone it from the link above.
 - `notebooks/` : adaptive routing, progressive reconstruction and sparse fusion
 - `results/gpu_baseline/` : per-question results for Single, T2T and C2C on four datasets
 - `results/exp1_adaptive/` to `results/exp4_answer_slot/` : results of the four pilots
-- `results/cpu_baseline/` : CPU run on MMLU-Redux (files to be added)
+- `results/cpu_baseline/` : CPU run on MMLU-Redux, with its own README
 
 In the baseline files, `Qwen3-0.6B_*` is Single, `two_stage_*` is T2T and `Rosetta_*` is C2C.
 
@@ -49,7 +49,7 @@ GSM8K files are included, but accuracy should not be used. Answers were cut off 
 | 3. Sparse fusion | 40 validation, 60 test | No sparse setting met the accuracy and latency rule |
 | 4. Answer-slot decoding | 120 | Faster than C2C, but a simple single-model version was almost as accurate and much faster |
 
-These are small pilots and not final evaluations. The notebook for experiment 4 is not included yet.
+These are small pilots and not final evaluations. The notebook for experiment 4 is not available. Its saved results and settings are included.
 
 ## Running the notebooks
 
